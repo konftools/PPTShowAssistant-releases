@@ -26,9 +26,7 @@ One single file: no installer package and no runtime to install first.
 - Windows 10 or Windows 11 (64-bit)
 - On PowerPoint players: Microsoft PowerPoint 2016 or newer, ideally Microsoft 365 Apps. PPTShowAssistant can help you install it. Operator PCs, media servers and other PCs do not need PowerPoint.
 
-> Windows SmartScreen may warn about the downloaded file because it is not code-signed yet. Choose *More info → Run anyway*.
->
-> **Smart App Control:** On some Windows 11 PCs (often freshly installed ones), *Smart App Control* is switched on. It blocks every program without a known signature, without a "Run anyway" option. You see either nothing at all, or the message *"An Application Control policy has blocked this file"*. Until PPTShowAssistant is signed, switch it off on show PCs: *Settings → Privacy & security → Windows Security → App & browser control → Smart App Control settings → Off*. On current Windows 11 you can switch it on again on the same page; older versions only allow that after a reinstallation.
+> `PPTShowAssistant.exe` is code-signed (publisher: *Robert Skiba*, certificate by Certum), so Windows *Smart App Control* lets it start. As the program is still new, Windows SmartScreen may nevertheless warn about the download for a while. Choose *More info → Run anyway*.
 
 ---
 
@@ -96,7 +94,9 @@ A file in the program folder undoes the whole Windows preparation and restores t
 
 PPTShowAssistant updates itself in the background. PowerPoint keeps running during an update, and no update is installed while one of its windows is open.
 
-Every update is checked before it is installed: the manifest must carry a valid signature and the file hash must match.
+Every update is checked twice before it is installed:
+- the update manifest must carry a valid signature, and the file hash must match it;
+- the program file must carry a valid code signature of the publisher *Robert Skiba*.
 
 **Version numbers**
 
